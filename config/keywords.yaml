@@ -1,0 +1,276 @@
+# Role classification and baseline tech-stack keyword pre-tagging.
+# Aligned with Objective 1: core banking, cloud, database, CRM, cybersecurity, AI, plus software/ops.
+
+role_classification:
+  it_title_strong:
+    - software engineer
+    - software developer
+    - backend
+    - back-end
+    - frontend
+    - front-end
+    - fullstack
+    - full-stack
+    - lập trình viên
+    - kỹ sư phần mềm
+    - phát triển phần mềm
+    - java developer
+    - dotnet
+    - ".net"
+    - python developer
+    - golang
+    - mobile developer
+    - android developer
+    - ios developer
+    - flutter
+    - react native
+    - devops
+    - devsecops
+    - sre
+    - site reliability
+    - cloud engineer
+    - cloud architect
+    - solution architect
+    - enterprise architect
+    - system architect
+    - system admin
+    - system administrator
+    - quản trị hệ thống
+    - quản trị mạng
+    - network engineer
+    - infrastructure engineer
+    - hạ tầng công nghệ
+    - database administrator
+    - dba
+    - quản trị cơ sở dữ liệu
+    - data engineer
+    - data scientist
+    - data analyst
+    - kỹ sư dữ liệu
+    - ai engineer
+    - machine learning
+    - deep learning
+    - mlops
+    - gen ai
+    - genai
+    - an toàn thông tin
+    - an ninh mạng
+    - cybersecurity
+    - cyber security
+    - information security
+    - infosec
+    - soc analyst
+    - pentest
+    - penetration test
+    - core banking
+    - t24
+    - temenos
+    - way4
+    - card management
+    - business analyst
+    - it ba
+    - phân tích nghiệp vụ it
+    - qa engineer
+    - qc engineer
+    - tester
+    - automation test
+    - kiểm thử phần mềm
+    - scrum master
+    - product owner
+    - product manager
+    - it project manager
+    - quản lý dự án cntt
+    - kỹ thuật viên cntt
+    - it helpdesk
+    - it support
+    - hỗ trợ kỹ thuật cntt
+    - chuyển đổi số
+    - digital banking
+    - ngân hàng số
+    - công nghệ thông tin
+    - cntt
+    - it audit
+    - kiểm toán cntt
+
+  ops_title_keywords:
+    - vận hành hệ thống
+    - vận hành công nghệ
+    - vận hành ứng dụng
+    - vận hành thẻ
+    - vận hành thanh toán
+    - thanh toán quốc tế
+    - swift
+    - napas
+    - treasury operations
+    - it operations
+    - it operator
+    - operation support
+    - trung tâm dữ liệu
+    - data center
+    - noc operator
+    - trực vận hành
+
+  non_it_exclude_title:
+    - giao dịch viên
+    - teller
+    - quan hệ khách hàng
+    - tín dụng cá nhân
+    - tín dụng doanh nghiệp
+    - thẩm định tín dụng
+    - thẩm định giá
+    - thẩm định tài sản
+    - thu hồi nợ
+    - xử lý nợ
+    - bảo vệ
+    - tài xế
+    - lái xe
+    - lễ tân
+    - tạp vụ
+    - văn thư
+    - hành chính nhân sự
+    - tuyển dụng nhân sự
+    - telesales
+    - bán hàng qua điện thoại
+    - tư vấn tài chính cá nhân
+    - chuyên viên khách hàng cá nhân
+    - chuyên viên khách hàng doanh nghiệp
+    - trưởng phòng giao dịch
+    - giám đốc chi nhánh
+    - kiểm soát viên giao dịch
+    - ngân quỹ
+    - thủ quỹ
+
+tech_stack_keywords:
+  core_banking:
+    - temenos
+    - t24
+    - transact
+    - silverlake
+    - flexcube
+    - oracle banking
+    - equation
+    - midas
+    - finacle
+    - way4
+    - openway
+    - smartvista
+    - bpc
+    - murex
+    - kondor
+    - calypso
+    - core banking
+    - corebank
+    - payment hub
+    - swift
+    - iso 20022
+    - iso 8583
+  cloud:
+    - aws
+    - amazon web services
+    - azure
+    - microsoft azure
+    - gcp
+    - google cloud
+    - kubernetes
+    - k8s
+    - openshift
+    - docker
+    - terraform
+    - ansible
+    - vmware
+    - nutanix
+    - openstack
+    - cloudflare
+    - oracle cloud
+    - oci
+    - alibaba cloud
+  database:
+    - oracle
+    - oracle db
+    - pl/sql
+    - sql server
+    - mssql
+    - postgresql
+    - postgres
+    - mysql
+    - mongodb
+    - db2
+    - ibm db2
+    - redis
+    - cassandra
+    - elasticsearch
+    - snowflake
+    - bigquery
+    - clickhouse
+    - teradata
+    - informatica
+    - datastage
+    - kafka
+    - spark
+  crm:
+    - salesforce
+    - microsoft dynamics
+    - dynamics 365
+    - sap
+    - sap crm
+    - sap s/4hana
+    - oracle siebel
+    - siebel
+    - pega
+    - appian
+    - camunda
+    - ibm bpm
+    - hubspot
+    - zendesk
+    - genesys
+  cybersecurity:
+    - splunk
+    - qradar
+    - ibm qradar
+    - crowdstrike
+    - palo alto
+    - fortinet
+    - fortigate
+    - checkpoint
+    - cisco ise
+    - cyberark
+    - imperva
+    - f5
+    - akamai
+    - rapid7
+    - tenable
+    - nessus
+    - qualys
+    - burp suite
+    - sentinelone
+    - microsoft sentinel
+    - siem
+    - soar
+    - waf
+    - pam
+    - iam
+    - dlp
+    - edr
+    - xdr
+    - iso 27001
+    - pci dss
+    - pci-dss
+  ai_platform:
+    - openai
+    - azure openai
+    - vertex ai
+    - bedrock
+    - sagemaker
+    - databricks
+    - hugging face
+    - langchain
+    - pytorch
+    - tensorflow
+    - scikit-learn
+    - mlflow
+    - kubeflow
+    - nvidia
+    - tensorrt
+    - llm
+    - rag
+    - genai

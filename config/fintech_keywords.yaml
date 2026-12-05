@@ -1,0 +1,578 @@
+# Fintech keyword taxonomy for Vietnamese bank IT/Operations postings & press signals (2016-2026).
+#
+# Purpose: per-record extraction of fintech signals, separate from `keywords.yaml`
+# (which tags vendor/tech *stack*: core banking, cloud, DB, CRM, security, AI platform).
+#
+# This file answers a different question: *what fintech capability* does this posting imply?
+#
+# Matching rules (see pipeline/extract_fintech.py):
+#   - Terms are matched case-insensitively on word boundaries over title + description +
+#     requirements, so "sap" never matches inside "sapphire".
+#   - Terms under `ambiguous_require_context` only count when a finance/tech context word
+#     appears in the same record. Needed for names like "Tima", "Fiin", "Cake", "MoMo"
+#     that are ordinary Vietnamese words or common nouns.
+#   - `vendor_partners` are *named companies*: these drive vendor-concentration analysis.
+
+fintech_domains:
+  payments_wallets:
+    label_vi: Thanh toán & Ví điện tử
+    label_en: Payments & E-wallets
+    terms:
+      - napas
+      - vietqr
+      - qr code
+      - qr pay
+      - mã qr
+      - thanh toán qr
+      - cổng thanh toán
+      - payment gateway
+      - payment hub
+      - payment orchestration
+      - ví điện tử
+      - e-wallet
+      - ewallet
+      - mobile money
+      - tiền di động
+      - thanh toán không tiếp xúc
+      - contactless
+      - nfc payment
+      - tap to pay
+      - apple pay
+      - google pay
+      - samsung pay
+      - soft pos
+      - softpos
+      - mpos
+      - pos terminal
+      - thanh toán xuyên biên giới
+      - cross-border payment
+      - remittance
+      - chuyển tiền quốc tế
+      - swift gpi
+      - iso 20022
+      - iso 8583
+      - real-time payment
+      - thanh toán tức thời
+      - instant payment
+      - direct debit
+      - ủy nhiệm thu
+      - bill payment
+      - thu hộ chi hộ
+      - escrow
+
+  open_banking_api:
+    label_vi: Open Banking & API
+    label_en: Open Banking & API
+    terms:
+      - open banking
+      - open api
+      - openapi
+      - banking as a service
+      - baas
+      - embedded finance
+      - embedded banking
+      - api gateway
+      - api management
+      - apigee
+      - kong gateway
+      - mulesoft
+      - wso2
+      - developer portal
+      - partner api
+      - api economy
+      - microservices
+      - event-driven architecture
+      - webhook
+      - oauth2
+      - openid connect
+      - psd2
+      - sandbox api
+
+  digital_lending:
+    label_vi: Cho vay số & Tín dụng thay thế
+    label_en: Digital Lending & Alternative Credit
+    terms:
+      - digital lending
+      - cho vay số
+      - vay trực tuyến
+      - giải ngân trực tuyến
+      - loan origination
+      - los
+      - loan origination system
+      - credit scoring
+      - scorecard
+      - credit decision engine
+      - decision engine
+      - rule engine
+      - alternative credit scoring
+      - chấm điểm tín dụng
+      - mô hình chấm điểm
+      - bnpl
+      - buy now pay later
+      - mua trước trả sau
+      - trả góp
+      - installment
+      - p2p lending
+      - cho vay ngang hàng
+      - thẻ tín dụng số
+      - virtual card
+      - thẻ ảo
+      - nano lending
+      - microfinance
+      - tài chính vi mô
+      - cic
+      - thông tin tín dụng
+
+  ekyc_identity:
+    label_vi: eKYC & Định danh số
+    label_en: eKYC & Digital Identity
+    terms:
+      - ekyc
+      - e-kyc
+      - định danh điện tử
+      - định danh số
+      - digital onboarding
+      - mở tài khoản trực tuyến
+      - liveness detection
+      - liveness check
+      - chống giả mạo
+      - anti-spoofing
+      - face matching
+      - face recognition
+      - nhận diện khuôn mặt
+      - sinh trắc học
+      - biometric
+      - biometrics
+      - fingerprint
+      - vân tay
+      - giọng nói
+      - voice biometric
+      - ocr
+      - nhận dạng ký tự
+      - mrz
+      - nfc chip
+      - đọc chip cccd
+      - cccd gắn chip
+      - vneid
+      - digital signature
+      - chữ ký số
+      - chữ ký điện tử
+      - ca service
+      - pki
+
+  blockchain_dlt:
+    label_vi: Blockchain & Tài sản số
+    label_en: Blockchain & Digital Assets
+    terms:
+      - blockchain
+      - chuỗi khối
+      - dlt
+      - distributed ledger
+      - smart contract
+      - hợp đồng thông minh
+      - hyperledger
+      - corda
+      - quorum
+      - ethereum
+      - tokenization
+      - token hóa
+      - stablecoin
+      - cbdc
+      - tiền số
+      - tiền điện tử
+      - crypto
+      - tài sản số
+      - digital asset
+      - web3
+      - defi
+      - trade finance blockchain
+      - contour
+      - we.trade
+
+  regtech_compliance:
+    label_vi: RegTech & Tuân thủ
+    label_en: RegTech & Compliance
+    terms:
+      - regtech
+      - aml
+      - anti-money laundering
+      - phòng chống rửa tiền
+      - cft
+      - chống tài trợ khủng bố
+      - kyc
+      - kyb
+      - cdd
+      - edd
+      - sanctions screening
+      - sàng lọc danh sách
+      - watchlist
+      - pep screening
+      - transaction monitoring
+      - giám sát giao dịch
+      - suspicious transaction
+      - giao dịch đáng ngờ
+      - str
+      - fatca
+      - crs
+      - basel ii
+      - basel iii
+      - basel 3
+      - ifrs 9
+      - ifrs9
+      - icaap
+      - stress testing
+      - thử nghiệm sức chịu đựng
+      - rwa
+      - alm
+      - asset liability management
+      - circular 09
+      - thông tư 09
+      - nghị định 13
+      - gdpr
+      - bảo vệ dữ liệu cá nhân
+      - data privacy
+      - pci dss
+
+  fraud_risk_ai:
+    label_vi: Gian lận & AI Rủi ro
+    label_en: Fraud & Risk AI
+    terms:
+      - fraud detection
+      - phát hiện gian lận
+      - chống gian lận
+      - anti-fraud
+      - fraud management
+      - behavioral biometrics
+      - device fingerprinting
+      - bot detection
+      - account takeover
+      - chargeback
+      - risk engine
+      - real-time scoring
+      - anomaly detection
+      - phát hiện bất thường
+      - churn prediction
+      - dự báo rời mạng
+      - customer segmentation
+      - phân khúc khách hàng
+      - next best offer
+      - recommendation engine
+      - gợi ý sản phẩm
+      - propensity model
+      - chatbot
+      - trợ lý ảo
+      - virtual assistant
+      - voicebot
+      - callbot
+      - nlp
+      - xử lý ngôn ngữ tự nhiên
+      - speech to text
+      - sentiment analysis
+      - generative ai
+      - gen ai
+      - genai
+      - llm
+      - rag
+
+  digital_channels:
+    label_vi: Ngân hàng số & Kênh số
+    label_en: Digital Banking & Channels
+    terms:
+      - digital banking
+      - ngân hàng số
+      - neobank
+      - digital bank
+      - mobile banking
+      - internet banking
+      - ebanking
+      - e-banking
+      - omnichannel
+      - đa kênh
+      - hợp kênh
+      - super app
+      - siêu ứng dụng
+      - digital transformation
+      - chuyển đổi số
+      - digital factory
+      - digital hub
+      - customer journey
+      - hành trình khách hàng
+      - ux research
+      - ui/ux
+      - design system
+      - self-service
+      - kiosk
+      - vtm
+      - video teller
+      - livebank
+      - smart branch
+      - chi nhánh số
+      - cdm
+      - atm switch
+      - card management system
+      - way4
+      - smartvista
+
+  wealth_insurtech:
+    label_vi: WealthTech & InsurTech
+    label_en: WealthTech & InsurTech
+    terms:
+      - wealthtech
+      - wealth management
+      - quản lý tài sản
+      - robo-advisor
+      - robo advisor
+      - tư vấn tự động
+      - private banking
+      - priority banking
+      - chứng chỉ quỹ
+      - mutual fund
+      - trading platform
+      - nền tảng giao dịch
+      - securities platform
+      - insurtech
+      - bancassurance
+      - bảo hiểm liên kết
+      - claim automation
+      - underwriting automation
+
+  data_platform:
+    label_vi: Nền tảng Dữ liệu
+    label_en: Data Platform
+    terms:
+      - data warehouse
+      - kho dữ liệu
+      - data lake
+      - lakehouse
+      - data mesh
+      - data fabric
+      - data governance
+      - quản trị dữ liệu
+      - data quality
+      - chất lượng dữ liệu
+      - master data management
+      - mdm
+      - data catalog
+      - metadata management
+      - etl
+      - elt
+      - cdc
+      - change data capture
+      - real-time streaming
+      - stream processing
+      - customer 360
+      - single customer view
+      - cdp
+      - customer data platform
+      - bi dashboard
+      - self-service bi
+      - mlops
+      - feature store
+      - model governance
+
+  automation_ops:
+    label_vi: Tự động hóa & Vận hành số
+    label_en: Automation & Digital Operations
+    terms:
+      - rpa
+      - robotic process automation
+      - tự động hóa quy trình
+      - uipath
+      - automation anywhere
+      - blue prism
+      - bpm
+      - business process management
+      - workflow automation
+      - low-code
+      - lowcode
+      - no-code
+      - citizen developer
+      - straight through processing
+      - stp
+      - idp
+      - intelligent document processing
+      - document digitization
+      - số hóa tài liệu
+      - paperless
+      - không giấy tờ
+      - e-form
+      - digital signature workflow
+
+# Named fintech companies / platform vendors. These are the primary unit of
+# vendor-concentration analysis: who banks actually partner with or hire for.
+vendor_partners:
+  vietnam_fintech:
+    label_vi: Fintech Việt Nam
+    label_en: Vietnamese Fintech
+    terms:
+      - vnpay
+      - vn pay
+      - vnlife
+      - zalopay
+      - shopeepay
+      - airpay
+      - viettel money
+      - viettelpay
+      - vnptpay
+      - payoo
+      - onepay
+      - one pay
+      - 9pay
+      - appota
+      - appotapay
+      - ngan luong
+      - ngân lượng
+      - baokim
+      - bảo kim
+      - smartnet
+      - smartpay
+      - gpay
+      - finhay
+      - infina
+      - tikop
+      - anfin
+      - stag
+      - trusting social
+      - kalapa
+      - interloan
+      - validus
+      - jenfi
+      - funding societies
+      - lendbiz
+      - vaymuon
+      - vay muon
+      - atm online
+      - credify
+      - gimo
+      - nano technologies
+
+  ambiguous_require_context:
+    label_vi: Fintech (cần ngữ cảnh)
+    label_en: Fintech (context-gated)
+    # These names collide with ordinary Vietnamese words or generic nouns.
+    # Counted only when a finance/tech context term co-occurs in the same record.
+    terms:
+      - momo
+      - tima
+      - fiin
+      - fiin group
+      - cake
+      - cake by vpbank
+      - timo
+      - ubank
+      - mfast
+      - money lover
+      - utop
+      - urbox
+      - sendo
+      - tiki
+      - wee
+
+  global_fintech_platform:
+    label_vi: Nền tảng Fintech toàn cầu
+    label_en: Global Fintech Platform
+    terms:
+      - stripe
+      - adyen
+      - paypal
+      - wise
+      - transferwise
+      - revolut
+      - visa direct
+      - mastercard send
+      - marqeta
+      - thought machine
+      - mambu
+      - 10x banking
+      - temenos
+      - finastra
+      - backbase
+      - ninety nine
+      - crealogix
+      - meniga
+      - tink
+      - plaid
+      - truelayer
+      - jumio
+      - onfido
+      - sumsub
+      - socure
+      - featurespace
+      - feedzai
+      - nice actimize
+      - fico
+      - sas aml
+      - oracle mantas
+      - jack henry
+      - fis
+      - fiserv
+      - ncr
+      - diebold
+      - euronet
+      - bpc
+      - openway
+      - episode six
+      - zeta
+      - rapyd
+      - airwallex
+      - nium
+
+# Context terms that unlock `ambiguous_require_context` matches.
+context_unlock_terms:
+  - ngân hàng
+  - bank
+  - banking
+  - fintech
+  - thanh toán
+  - payment
+  - ví điện tử
+  - e-wallet
+  - tín dụng
+  - credit
+  - cho vay
+  - lending
+  - tài chính
+  - finance
+  - financial
+  - giao dịch
+  - transaction
+  - api
+  - tích hợp
+  - integration
+  - đối tác
+  - partner
+  - hợp tác
+  - ví
+  - app
+  - ứng dụng
+  - nền tảng
+  - platform
+
+# Press-article relevance gate. A news article counts as a recruitment signal only
+# when it carries at least one of these; otherwise it is a generic fintech mention.
+press_recruitment_markers:
+  - tuyển dụng
+  - tuyển
+  - tuyen dung
+  - tìm kiếm nhân sự
+  - nhân sự công nghệ
+  - nhân lực công nghệ
+  - nhân lực số
+  - nhân sự it
+  - đội ngũ công nghệ
+  - kỹ sư công nghệ
+  - thu hút nhân tài
+  - nhân tài công nghệ
+  - hiring
+  - recruitment
+  - recruiting
+  - job fair
+  - ngày hội việc làm
+  - internship
+  - thực tập sinh
+  - management trainee
+  - tuyển thực tập
+  - headcount
+  - mở rộng đội ngũ
+  - gia tăng nhân sự
+  - đào tạo nhân lực

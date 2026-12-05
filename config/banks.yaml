@@ -1,0 +1,378 @@
+# Canonical Vietnamese Commercial Bank Registry (Top 18 banks by assets/market presence)
+# Used for entity normalization, career portal discovery, and avoiding headhunter/subsidiary false positives.
+
+banks:
+  - id: VCB
+    ticker: VCB
+    name_vi: Ngân hàng TMCP Ngoại thương Việt Nam
+    name_en: Vietcombank
+    ubank_slug: vietcombank
+    itviec_slug: vietcombank
+    aliases:
+      - vietcombank
+      - ngoại thương việt nam
+      - ngoại thương
+      - nhtmcp ngoại thương
+      - vcb
+    career_domains:
+      - tuyendung.vietcombank.com.vn
+    portal_scraper:
+      type: sap_rmk
+      base_url: https://tuyendung.vietcombank.com.vn/search/?q=
+      page_step: 25
+    exclude_company_patterns:
+      - vcbs
+      - chứng khoán vietcombank
+
+  - id: BID
+    ticker: BID
+    name_vi: Ngân hàng TMCP Đầu tư và Phát triển Việt Nam
+    name_en: BIDV
+    ubank_slug: bidv
+    aliases:
+      - bidv
+      - đầu tư và phát triển việt nam
+      - ngân hàng đầu tư và phát triển
+    career_domains:
+      - tuyendung.bidv.com.vn
+    exclude_company_patterns:
+      - bsc
+      - chứng khoán bidv
+      - bic
+      - bảo hiểm bidv
+
+  - id: CTG
+    ticker: CTG
+    name_vi: Ngân hàng TMCP Công Thương Việt Nam
+    name_en: VietinBank
+    ubank_slug: vietinbank
+    aliases:
+      - vietinbank
+      - vietin bank
+      - công thương việt nam
+      - ngân hàng công thương
+      - ctg
+    career_domains:
+      - tuyendung.vietinbank.vn
+    exclude_company_patterns:
+      - vietinbank securities
+      - chứng khoán công thương
+      - vbi
+
+  - id: AGR
+    ticker: null
+    name_vi: Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam
+    name_en: Agribank
+    ubank_slug: agribank
+    aliases:
+      - agribank
+      - nông nghiệp và phát triển nông thôn
+      - ngân hàng nông nghiệp
+    career_domains:
+      - www.agribank.com.vn
+    exclude_company_patterns:
+      - chứng khoán agribank
+      - agriseco
+      - abic
+
+  - id: TCB
+    ticker: TCB
+    name_vi: Ngân hàng TMCP Kỹ Thương Việt Nam
+    name_en: Techcombank
+    ubank_slug: techcombank
+    itviec_slug: techcombank
+    aliases:
+      - techcombank
+      - kỹ thương việt nam
+      - ngân hàng kỹ thương
+      - tcb
+    career_domains:
+      - www.techcombankjobs.com
+    portal_scraper:
+      type: sap_rmk
+      base_url: https://www.techcombankjobs.com/search/?q=
+      page_step: 10
+    exclude_company_patterns:
+      - tcbs
+      - techcom securities
+      - techcom capital
+      - techcom insurance
+
+  - id: MBB
+    ticker: MBB
+    name_vi: Ngân hàng TMCP Quân Đội
+    name_en: MB Bank
+    ubank_slug: mbbank
+    itviec_slug: mbbank
+    aliases:
+      - mb bank
+      - mbbank
+      - ngân hàng quân đội
+      - tmcp quân đội
+      - mbb
+    short_aliases_require_bank_context:
+      - mb
+    career_domains:
+      # careers.mbbank.com.vn returned HTTP 404 on 2026-12-05; tuyendung.* is the live host.
+      - tuyendung.mbbank.com.vn
+      - careers.mbbank.com.vn
+    exclude_company_patterns:
+      - mcredit
+      - mb ageas
+      - mbs
+      - chứng khoán mb
+      - mic
+      - bảo hiểm quân đội
+
+  - id: VPB
+    ticker: VPB
+    name_vi: Ngân hàng TMCP Việt Nam Thịnh Vượng
+    name_en: VPBank
+    ubank_slug: vpbank
+    itviec_slug: vpbank
+    aliases:
+      - vpbank
+      - vp bank
+      - việt nam thịnh vượng
+      - vpb
+    career_domains:
+      - tuyendung.vpbank.com.vn
+    exclude_company_patterns:
+      - fe credit
+      - cake by vpbank
+      - vpbank securities
+      - vpbs
+      - opes
+
+  - id: ACB
+    ticker: ACB
+    name_vi: Ngân hàng TMCP Á Châu
+    name_en: Asia Commercial Bank
+    ubank_slug: acb
+    itviec_slug: acb
+    aliases:
+      - ngân hàng á châu
+      - tmcp á châu
+      - asia commercial bank
+      - acb bank
+    short_aliases_require_bank_context:
+      - acb
+    career_domains:
+      - www.acbjobs.com.vn
+    portal_scraper:
+      type: acb
+      base_url: https://www.acbjobs.com.vn/alljobs
+    exclude_company_patterns:
+      - acbs
+      - chứng khoán á châu
+
+  - id: STB
+    ticker: STB
+    name_vi: Ngân hàng TMCP Sài Gòn Thương Tín
+    name_en: Sacombank
+    ubank_slug: sacombank
+    itviec_slug: sacombank
+    aliases:
+      - sacombank
+      - sài gòn thương tín
+      - stb
+    career_domains:
+      - sacombankcareer.com
+    portal_scraper:
+      type: sap_rmk
+      base_url: https://sacombankcareer.com/search/?q=
+      page_step: 20
+    exclude_company_patterns:
+      - sacombank-sbs
+      - sbj
+
+  - id: HDB
+    ticker: HDB
+    name_vi: Ngân hàng TMCP Phát triển TP. Hồ Chí Minh
+    name_en: HDBank
+    ubank_slug: hdbank
+    itviec_slug: hdbank
+    aliases:
+      - hdbank
+      - hd bank
+      - phát triển tp. hồ chí minh
+      - phát triển thành phố hồ chí minh
+      - hdb
+    career_domains:
+      - career.hdbank.com.vn
+    exclude_company_patterns:
+      - hd saison
+      - hdsaison
+
+  - id: VIB
+    ticker: VIB
+    name_vi: Ngân hàng TMCP Quốc Tế Việt Nam
+    name_en: Vietnam International Bank
+    ubank_slug: vib
+    itviec_slug: vib
+    aliases:
+      - ngân hàng quốc tế
+      - tmcp quốc tế việt nam
+      - vietnam international bank
+      - vib bank
+    short_aliases_require_bank_context:
+      - vib
+    career_domains:
+      - careers.vib.com.vn
+    exclude_company_patterns: []
+
+  - id: TPB
+    ticker: TPB
+    name_vi: Ngân hàng TMCP Tiên Phong
+    name_en: TPBank
+    ubank_slug: tpbank
+    itviec_slug: tpbank
+    aliases:
+      - tpbank
+      - tp bank
+      - tiên phong bank
+      - ngân hàng tiên phong
+      - tmcp tiên phong
+      - tpb
+    career_domains:
+      - tuyendung.tpb.vn
+    exclude_company_patterns:
+      - tpbs
+      - chứng khoán tiên phong
+
+  - id: SHB
+    ticker: SHB
+    name_vi: Ngân hàng TMCP Sài Gòn - Hà Nội
+    name_en: SHB
+    ubank_slug: shb
+    itviec_slug: shb
+    aliases:
+      - ngân hàng sài gòn - hà nội
+      - ngân hàng sài gòn hà nội
+      - tmcp sài gòn - hà nội
+      - shb bank
+    short_aliases_require_bank_context:
+      - shb
+    career_domains:
+      - tuyendung.shb.com.vn
+    portal_scraper:
+      type: shb
+      base_url: https://tuyendung.shb.com.vn/viec-lam/tat-ca-viec-lam/vi
+    exclude_company_patterns:
+      - shbfinance
+      - shb finance
+      - shbs
+
+  - id: MSB
+    ticker: MSB
+    name_vi: Ngân hàng TMCP Hàng Hải Việt Nam
+    name_en: Maritime Bank / MSB
+    ubank_slug: msb
+    itviec_slug: msb
+    aliases:
+      - ngân hàng hàng hải
+      - tmcp hàng hải việt nam
+      - maritime bank
+      - msb bank
+    short_aliases_require_bank_context:
+      - msb
+    career_domains:
+      - career.msb.com.vn
+      - jobs.msb.com.vn
+    exclude_company_patterns:
+      - tnrex
+      - mfc
+
+  - id: OCB
+    ticker: OCB
+    name_vi: Ngân hàng TMCP Phương Đông
+    name_en: Orient Commercial Bank
+    ubank_slug: ocb
+    itviec_slug: ocb
+    aliases:
+      - ngân hàng phương đông
+      - tmcp phương đông
+      - orient commercial bank
+      - ocb bank
+    short_aliases_require_bank_context:
+      - ocb
+    career_domains:
+      - tuyendung.ocb.com.vn
+    exclude_company_patterns:
+      - ocbs
+
+  - id: LPB
+    ticker: LPB
+    name_vi: Ngân hàng TMCP Lộc Phát Việt Nam
+    name_en: LPBank (formerly LienVietPostBank)
+    ubank_slug: lpbank
+    itviec_slug: lpbank
+    aliases:
+      - lpbank
+      - lp bank
+      - lộc phát việt nam
+      - lienvietpostbank
+      - liên việt post bank
+      - bưu điện liên việt
+      - lpb
+    career_domains:
+      - tuyendung.lpbank.com.vn
+    exclude_company_patterns: []
+
+  - id: EIB
+    ticker: EIB
+    name_vi: Ngân hàng TMCP Xuất Nhập Khẩu Việt Nam
+    name_en: Eximbank
+    ubank_slug: eximbank
+    aliases:
+      - eximbank
+      - xuất nhập khẩu việt nam
+      - ngân hàng xuất nhập khẩu
+      - eib
+    career_domains:
+      - tuyendungeximbank.com
+    exclude_company_patterns: []
+
+  - id: SSB
+    ticker: SSB
+    name_vi: Ngân hàng TMCP Đông Nam Á
+    name_en: SeABank
+    ubank_slug: seabank
+    itviec_slug: seabank
+    aliases:
+      - seabank
+      - sea bank
+      - ngân hàng đông nam á
+      - tmcp đông nam á
+      - ssb
+    career_domains:
+      - tuyendung.seabank.com.vn
+    portal_scraper:
+      type: ssb
+      base_url: https://tuyendung.seabank.com.vn/jobs
+    exclude_company_patterns:
+      - ptf
+      - asean securities
+
+# Patterns indicating third-party recruiters / outsourcing vendors rather than direct bank hires
+third_party_company_patterns:
+  - fpt software
+  - tma solutions
+  - kms technology
+  - nashtech
+  - cmc global
+  - vti
+  - rikkei
+  - rikkeisoft
+  - navigos
+  - adecco
+  - manpower
+  - robert walters
+  - michael page
+  - first alliances
+  - talentnet
+  - headhunt
+  - itviec headhunt
+  - tuyển dụng hộ
+  - khách hàng là ngân hàng
+  - đối tác ngân hàng
