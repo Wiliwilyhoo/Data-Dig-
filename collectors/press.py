@@ -57,6 +57,12 @@ QUERY_TEMPLATES: list[str] = [
     '{bank} tuyển dụng IT OR "nhân sự công nghệ"',
     '{bank} "chuyển đổi số" nhân sự OR tuyển dụng',
     '{bank} fintech OR "ngân hàng số" hợp tác OR triển khai',
+    # Fintech-domain specific: these surface vendor/partnership articles that the
+    # generic recruitment queries miss, which is where the keyword signal lives.
+    '{bank} "ví điện tử" OR ekyc OR "open banking" triển khai',
+    '{bank} "core banking" OR "trung tâm dữ liệu" OR cloud đầu tư',
+    '{bank} "trí tuệ nhân tạo" OR AI OR blockchain ứng dụng',
+    '{bank} tuyển "kỹ sư" OR "lập trình viên" OR developer',
 ]
 
 

@@ -181,12 +181,67 @@ class RawCache:
         self.conn.commit()
         return inserted
 
-    def iter_pending_cdx(self, limit: Optional[int] = None, domain: Optional[str] = None) -> Iterator[sqlite3.Row]:
+    # A job-detail path is what actually yields a posting. Archive queues are
+    # dominated by the same career *homepage* captured hundreds of times, so a
+    # plain timestamp sweep spends most of its budget re-downloading one page.
+    _JOB_PATH_SQL = """(
+        original_url LIKE '%job%' OR original_url LIKE '%tuyen-dung%'
+        OR original_url LIKE '%tuyendung/%' OR original_url LIKE '%viec-lam%'
+        OR original_url LIKE '%career%' OR original_url LIKE '%vacanc%'
+        OR original_url LIKE '%position%' OR original_url LIKE '%recruit%'
+        OR original_url LIKE '%detail%'
+    )"""
+    _ASSET_SQL = """(
+        original_url NOT LIKE '%.png' AND original_url NOT LIKE '%.jpg'
+        AND original_url NOT LIKE '%.jpeg' AND original_url NOT LIKE '%.gif'
+        AND original_url NOT LIKE '%.css' AND original_url NOT LIKE '%.js'
+        AND original_url NOT LIKE '%.ico' AND original_url NOT LIKE '%.svg'
+        AND original_url NOT LIKE '%.woff' AND original_url NOT LIKE '%.woff2'
+        AND original_url NOT LIKE '%.pdf' AND original_url NOT LIKE '%.zip'
+        AND original_url NOT LIKE '%.json' AND original_url NOT LIKE '%.xml'
+    )"""
+
+    def iter_pending_cdx(
+        self,
+        limit: Optional[int] = None,
+        domain: Optional[str] = None,
+        job_paths_only: bool = False,
+        distinct_urls: bool = False,
+    ) -> Iterator[sqlite3.Row]:
+        """Yield unfetched CDX rows.
+
+        `job_paths_only` keeps only URLs whose path looks like a posting (and drops
+        static assets). `distinct_urls` collapses an URL captured many times down to
+        its earliest capture, which is the one most likely to still show the posting
+        body rather than a later "position closed" page.
+        """
+        if distinct_urls:
+            sql = (
+                "SELECT * FROM cdx_index WHERE fetched = 0 AND cdx_key IN ("
+                " SELECT cdx_key FROM cdx_index WHERE fetched = 0"
+            )
+            params: list[object] = []
+            if domain:
+                sql += " AND domain = ?"
+                params.append(domain)
+            if job_paths_only:
+                sql += f" AND {self._JOB_PATH_SQL} AND {self._ASSET_SQL}"
+            sql += " GROUP BY original_url HAVING timestamp = MIN(timestamp))"
+            sql += " ORDER BY timestamp ASC"
+            if limit is not None:
+                sql += " LIMIT ?"
+                params.append(limit)
+            for row in self.conn.execute(sql, params).fetchall():
+                yield row
+            return
+
         sql = "SELECT * FROM cdx_index WHERE fetched = 0"
-        params: list[object] = []
+        params = []
         if domain:
             sql += " AND domain = ?"
             params.append(domain)
+        if job_paths_only:
+            sql += f" AND {self._JOB_PATH_SQL} AND {self._ASSET_SQL}"
         sql += " ORDER BY timestamp DESC"
         if limit is not None:
             sql += " LIMIT ?"

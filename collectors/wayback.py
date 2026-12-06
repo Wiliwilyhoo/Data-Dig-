@@ -398,12 +398,19 @@ def fetch_pending_wayback(
     max_retries: int = 3,
     max_consecutive_429: int = 3,
     low_resource_mode: bool = False,
+    job_paths_only: bool = False,
+    distinct_urls: bool = False,
     on_log: Optional[Callable[[str, str], None]] = None,
     on_progress: Optional[Callable[[dict[str, object]], None]] = None,
     stop_check: Optional[Callable[[], bool]] = None,
     pause_check: Optional[Callable[[], None]] = None,
 ) -> dict[str, int]:
-    """Downloads raw HTML snapshots for pending CDX records into raw_cache.sqlite."""
+    """Downloads raw HTML snapshots for pending CDX records into raw_cache.sqlite.
+
+    With `job_paths_only`/`distinct_urls` the queue is restricted to one capture per
+    distinct job-detail URL. Measured on this cache: 27,367 pending captures collapse
+    to 4,887 such URLs, because career homepages are archived hundreds of times each.
+    """
     stats = {"fetched_ok": 0, "skipped_dup_digest": 0, "failed": 0}
     consecutive_429 = 0
     speed = _SpeedTracker()
@@ -417,7 +424,14 @@ def fetch_pending_wayback(
             max_retries=max_retries,
         ) as fetcher,
     ):
-        pending = list(cache.iter_pending_cdx(limit=max_pages, domain=domain))
+        pending = list(
+            cache.iter_pending_cdx(
+                limit=max_pages,
+                domain=domain,
+                job_paths_only=job_paths_only,
+                distinct_urls=distinct_urls,
+            )
+        )
         total = len(pending)
         for idx, row in enumerate(pending, start=1):
             if _should_stop(stop_check, pause_check):

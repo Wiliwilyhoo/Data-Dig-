@@ -1,0 +1,25 @@
+{
+  "stats": {
+    "raw_pages_read": 15354,
+    "skipped_unmatched_bank": 1935,
+    "skipped_third_party_or_subsidiary": 70,
+    "skipped_out_of_year_range": 3,
+    "skipped_non_it": 7154,
+    "pre_dedup_kept": 870,
+    "post_dedup_kept": 592,
+    "press_articles_read": 6675,
+    "press_kept": 1084,
+    "press_skipped_no_recruitment_marker": 4238,
+    "fintech_related_kept": 531,
+    "press_post_dedup_kept": 1072
+  },
+  "outputs": {
+    "csv": "F:\\Downloads\\bank_job_scraper\\output\\jobs_cleaned.csv",
+    "parquet": "F:\\Downloads\\bank_job_scraper\\output\\jobs_cleaned.parquet",
+    "coverage_report": "F:\\Downloads\\bank_job_scraper\\output\\coverage_report.csv",
+    "press_csv": "F:\\Downloads\\bank_job_scraper\\output\\press_signals.csv",
+    "press_excel": "F:\\Downloads\\bank_job_scraper\\output\\press_signals.xlsx",
+    "excel": "F:\\Downloads\\bank_job_scraper\\output\\jobs_cleaned.xlsx",
+    "fintech_report": "F:\\Downloads\\bank_job_scraper\\output\\fintech_keyword_report.csv"
+  }
+}

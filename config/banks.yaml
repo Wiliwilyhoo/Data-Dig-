@@ -1,4 +1,4 @@
-# Canonical Vietnamese Commercial Bank Registry (Top 18 banks by assets/market presence)
+# Canonical Vietnamese Commercial Bank Registry (27 banks: top 18 by assets + 9 smaller listed/OTC banks)
 # Used for entity normalization, career portal discovery, and avoiding headhunter/subsidiary false positives.
 
 banks:
@@ -353,6 +353,133 @@ banks:
     exclude_company_patterns:
       - ptf
       - asean securities
+
+  - id: ABB
+    ticker: ABB
+    name_vi: Ngân hàng TMCP An Bình
+    name_en: ABBANK
+    ubank_slug: abbank
+    aliases:
+      - abbank
+      - ab bank
+      - ngân hàng an bình
+      - tmcp an bình
+    career_domains:
+      - tuyendung.abbank.vn
+      - www.abbank.vn
+    exclude_company_patterns:
+      - abbs
+      - chứng khoán an bình
+
+  - id: NAB
+    ticker: NAB
+    name_vi: Ngân hàng TMCP Nam Á
+    name_en: Nam A Bank
+    ubank_slug: nam-a-bank
+    aliases:
+      - nam a bank
+      - namabank
+      - ngân hàng nam á
+      - tmcp nam á
+    career_domains:
+      - tuyendung.namabank.com.vn
+      - www.namabank.com.vn
+
+  - id: BAB
+    ticker: BAB
+    name_vi: Ngân hàng TMCP Bắc Á
+    name_en: BAC A BANK
+    ubank_slug: bac-a-bank
+    aliases:
+      - bac a bank
+      - bacabank
+      - ngân hàng bắc á
+      - tmcp bắc á
+    career_domains:
+      - tuyendung.baca-bank.vn
+      - www.baca-bank.vn
+
+  - id: NVB
+    ticker: NVB
+    name_vi: Ngân hàng TMCP Quốc Dân
+    name_en: NCB
+    ubank_slug: ncb
+    aliases:
+      - ncb
+      - ngân hàng quốc dân
+      - tmcp quốc dân
+      - navibank
+    career_domains:
+      - tuyendung.ncb-bank.vn
+      - www.ncb-bank.vn
+
+  - id: KLB
+    ticker: KLB
+    name_vi: Ngân hàng TMCP Kiên Long
+    name_en: KienlongBank
+    ubank_slug: kienlongbank
+    aliases:
+      - kienlongbank
+      - kien long bank
+      - ngân hàng kiên long
+      - tmcp kiên long
+    career_domains:
+      - tuyendung.kienlongbank.com
+      - www.kienlongbank.com
+
+  - id: VAB
+    ticker: VAB
+    name_vi: Ngân hàng TMCP Việt Á
+    name_en: VietABank
+    ubank_slug: vietabank
+    aliases:
+      - vietabank
+      - viet a bank
+      - ngân hàng việt á
+      - tmcp việt á
+    career_domains:
+      - tuyendung.vietabank.com.vn
+      - www.vietabank.com.vn
+
+  - id: VBB
+    ticker: VBB
+    name_vi: Ngân hàng TMCP Việt Nam Thương Tín
+    name_en: VietBank
+    ubank_slug: vietbank
+    aliases:
+      - vietbank
+      - việt nam thương tín
+      - tmcp việt nam thương tín
+    career_domains:
+      - tuyendung.vietbank.com.vn
+      - www.vietbank.com.vn
+
+  - id: SGB
+    ticker: SGB
+    name_vi: Ngân hàng TMCP Sài Gòn Công Thương
+    name_en: Saigonbank
+    ubank_slug: saigonbank
+    aliases:
+      - saigonbank
+      - sài gòn công thương
+      - tmcp sài gòn công thương
+    career_domains:
+      - www.saigonbank.com.vn
+
+  - id: PGB
+    ticker: PGB
+    name_vi: Ngân hàng TMCP Thịnh vượng và Phát triển
+    name_en: PGBank
+    ubank_slug: pgbank
+    aliases:
+      - pgbank
+      - pg bank
+      - ngân hàng thịnh vượng và phát triển
+      - petrolimex group bank
+    career_domains:
+      - tuyendung.pgbank.com.vn
+      - www.pgbank.com.vn
+
 
 # Patterns indicating third-party recruiters / outsourcing vendors rather than direct bank hires
 third_party_company_patterns:

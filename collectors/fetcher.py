@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import random
+import ssl
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -17,6 +19,56 @@ DEFAULT_HEADERS = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "vi-VN,vi;q=0.9,en-US;q=0.8,en;q=0.7",
 }
+
+_CA_BUNDLE_CACHE: Optional[str] = None
+
+
+def system_ca_bundle() -> Optional[str]:
+    """Path to a CA bundle that includes the OS trust store, or None.
+
+    curl_cffi bundles its own CA list and cannot read the Windows certificate
+    store, so several Vietnamese bank portals (which chain through an
+    intermediate CA only present in the OS store) fail with
+    'unable to get local issuer certificate' even though the certificate is
+    perfectly valid -- httpx, which uses the OS store, fetches them fine.
+
+    We export the OS trust store to a PEM file and point curl at it. This keeps
+    certificate verification fully enabled; it only gives curl the same trust
+    anchors the operating system already trusts. We never disable verification,
+    which would expose the operator to traffic interception.
+    """
+    global _CA_BUNDLE_CACHE
+    if _CA_BUNDLE_CACHE is not None:
+        return _CA_BUNDLE_CACHE or None
+
+    pems: list[str] = []
+    enum_certificates = getattr(ssl, "enum_certificates", None)
+    if enum_certificates is not None:  # Windows only
+        for store in ("ROOT", "CA"):
+            try:
+                for cert, enc, _trust in enum_certificates(store):
+                    if enc == "x509_asn":
+                        pems.append(ssl.DER_cert_to_PEM_cert(cert))
+            except Exception:
+                continue
+
+    if not pems:
+        try:
+            import certifi
+
+            _CA_BUNDLE_CACHE = certifi.where()
+            return _CA_BUNDLE_CACHE
+        except ImportError:
+            _CA_BUNDLE_CACHE = ""
+            return None
+
+    try:
+        bundle = Path(tempfile.gettempdir()) / "bank_job_scraper_ca.pem"
+        bundle.write_text("".join(pems), encoding="ascii")
+        _CA_BUNDLE_CACHE = str(bundle)
+    except OSError:
+        _CA_BUNDLE_CACHE = ""
+    return _CA_BUNDLE_CACHE or None
 
 BOT_CHALLENGE_MARKERS = (
     "cf-turnstile",
@@ -62,7 +114,11 @@ class HttpFetcher:
         self._last_request_ts = 0.0
 
         if cffi_requests is not None:
-            self._cffi_session = cffi_requests.Session(impersonate="chrome")
+            ca_bundle = system_ca_bundle()
+            session_kwargs = {"impersonate": "chrome"}
+            if ca_bundle:
+                session_kwargs["verify"] = ca_bundle
+            self._cffi_session = cffi_requests.Session(**session_kwargs)
             self._httpx_client = None
         else:
             self._cffi_session = None

@@ -114,6 +114,30 @@ class BankNormalizer:
                     return f"short_alias+bank_ctx:{short_alias}"
         return None
 
+    def resolve_by_id(self, bank_id: str, reason: str = "explicit_id") -> BankMatch:
+        """Resolve a known bank ID directly, as a low-confidence attribution.
+
+        Used for press records, where the collector queried one specific bank but
+        the RSS snippet may be too short to repeat the bank's name.
+        """
+        wanted = (bank_id or "").strip().upper()
+        for bank in self.banks:
+            if bank.bank_id.upper() == wanted:
+                return BankMatch(
+                    bank_id=bank.bank_id,
+                    bank_name=bank.name_en,
+                    ticker=bank.ticker,
+                    confidence="low",
+                    match_reason=reason,
+                )
+        return BankMatch(
+            bank_id=None,
+            bank_name=None,
+            ticker=None,
+            confidence="none",
+            match_reason="unknown_bank_id",
+        )
+
     def resolve(
         self,
         company_name: str,

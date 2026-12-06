@@ -12,6 +12,7 @@ from collectors import (
     fetch_pending_wayback,
     probe_wayback_coverage,
     scrape_live_sources,
+    scrape_press_sources,
 )
 from storage import RawCache
 
@@ -75,6 +76,8 @@ def cmd_wayback(args: argparse.Namespace) -> None:
             db_path=DEFAULT_DB,
             max_pages=args.max_pages,
             domain=args.domain,
+            job_paths_only=args.job_paths_only,
+            distinct_urls=args.job_paths_only,
         )
         console.print(f"[green]Wayback fetch result:[/] {json.dumps(res)}")
 
@@ -95,8 +98,33 @@ def cmd_live(args: argparse.Namespace) -> None:
         profile_dir=ROOT / "storage" / "chrome_profile",
         max_jobs_per_bank_per_source=args.max_per_bank,
         max_pages=args.max_pages,
+        escalate_blocked=not args.no_escalate,
+        parallel_workers=args.workers,
+        allow_wayback_fallback=not args.no_wayback_fallback,
+        allow_browser_fallback=args.browser_fallback,
+        from_year=args.from_year,
+        to_year=args.to_year,
     )
     console.print(f"[green]Live scrape result:[/] {json.dumps(res)}")
+
+
+def cmd_press(args: argparse.Namespace) -> None:
+    bank_ids = [b.strip().upper() for b in args.banks.split(",") if b.strip()] if args.banks else None
+    console.print(
+        f"[bold cyan]Collecting press/news signals {args.from_year}-{args.to_year}"
+        f" (gnews={not args.no_google_news}, feeds={not args.no_feeds})...[/]"
+    )
+    res = scrape_press_sources(
+        db_path=DEFAULT_DB,
+        banks_config=DEFAULT_BANKS,
+        bank_ids=bank_ids,
+        from_year=args.from_year,
+        to_year=args.to_year,
+        use_google_news=not args.no_google_news,
+        use_publisher_feeds=not args.no_feeds,
+        max_templates=args.max_templates,
+    )
+    console.print(f"[green]Press scrape result:[/] {json.dumps(res)}")
 
 
 def cmd_status(_args: argparse.Namespace) -> None:
@@ -110,19 +138,25 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_probe = sub.add_parser("probe", help="Check Wayback Machine coverage (2019-2026) per site")
-    p_probe.add_argument("--from-year", type=int, default=2019)
+    p_probe.add_argument("--from-year", type=int, default=2016)
     p_probe.add_argument("--to-year", type=int, default=2026)
     p_probe.add_argument("--limit", type=int, default=500)
     p_probe.set_defaults(func=cmd_probe)
 
     p_wb = sub.add_parser("wayback", help="Discover and fetch historical job snapshots from Wayback")
-    p_wb.add_argument("--from-year", type=int, default=2019)
+    p_wb.add_argument("--from-year", type=int, default=2016)
     p_wb.add_argument("--to-year", type=int, default=2026)
     p_wb.add_argument("--cdx-limit", type=int, default=2000)
     p_wb.add_argument("--max-pages", type=int, default=300)
     p_wb.add_argument("--domain", type=str, default=None)
     p_wb.add_argument("--discover-only", action="store_true")
     p_wb.add_argument("--fetch-only", action="store_true")
+    p_wb.add_argument(
+        "--job-paths-only",
+        action="store_true",
+        help="Fetch only job-detail URLs, one capture each (skips career homepages "
+        "archived hundreds of times and static assets)",
+    )
     p_wb.add_argument("--portals-only", action="store_true")
     p_wb.add_argument("--boards-only", action="store_true")
     p_wb.set_defaults(func=cmd_wayback)
@@ -139,7 +173,42 @@ def build_parser() -> argparse.ArgumentParser:
     p_live.add_argument("--max-pages", type=int, default=2)
     p_live.add_argument("--use-browser", action="store_true", help="Use SeleniumBase UC browser")
     p_live.add_argument("--headless", action="store_true", help="Run browser headless (not recommended for Cloudflare)")
+    p_live.add_argument(
+        "--workers",
+        type=int,
+        default=6,
+        help="Parallel workers across DIFFERENT hosts (default 6; 1 = sequential). "
+             "Per-host delay is always preserved, so no single site sees more load.",
+    )
+    p_live.add_argument("--from-year", type=int, default=2016, help="Earliest year for archive fallback")
+    p_live.add_argument("--to-year", type=int, default=2026)
+    p_live.add_argument(
+        "--no-escalate",
+        action="store_true",
+        help="Disable the anti-blocking escalation ladder (direct HTTP only)",
+    )
+    p_live.add_argument(
+        "--no-wayback-fallback",
+        action="store_true",
+        help="Do not read blocked pages via the Wayback archive",
+    )
+    p_live.add_argument(
+        "--browser-fallback",
+        action="store_true",
+        help="Open a visible browser when a site requires a human challenge",
+    )
     p_live.set_defaults(func=cmd_live)
+
+    p_press = sub.add_parser(
+        "press", help="Collect press/news recruitment & fintech signals (2016-2026)"
+    )
+    p_press.add_argument("--from-year", type=int, default=2016)
+    p_press.add_argument("--to-year", type=int, default=2026)
+    p_press.add_argument("--banks", type=str, default=None, help="Comma-separated bank IDs")
+    p_press.add_argument("--max-templates", type=int, default=4, help="Query templates per bank-year")
+    p_press.add_argument("--no-google-news", action="store_true")
+    p_press.add_argument("--no-feeds", action="store_true", help="Skip publisher RSS feeds")
+    p_press.set_defaults(func=cmd_press)
 
     p_status = sub.add_parser("status", help="Show raw_cache.sqlite statistics")
     p_status.set_defaults(func=cmd_status)

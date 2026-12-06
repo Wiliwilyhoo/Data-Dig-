@@ -37,6 +37,7 @@ logger = logging.getLogger("bank_job_scraper")
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_BANKS_CFG = ROOT_DIR / "config" / "banks.yaml"
 DEFAULT_KEYWORDS_CFG = ROOT_DIR / "config" / "keywords.yaml"
+DEFAULT_FINTECH_CFG = ROOT_DIR / "config" / "fintech_keywords.yaml"
 DEFAULT_REQS_PATH = ROOT_DIR / "requirements.txt"
 DEFAULT_SETTINGS_PATH = ROOT_DIR / "storage" / "ui_settings.json"
 
@@ -520,6 +521,7 @@ class App(ctk.CTk):
                     db_path=str(cfg["db_path"]),
                     banks_config=DEFAULT_BANKS_CFG,
                     keywords_config=DEFAULT_KEYWORDS_CFG,
+                    fintech_config=DEFAULT_FINTECH_CFG,
                     output_dir=str(cfg["output_dir"]),
                     min_year=int(cfg["proc_min_year"]),
                     max_year=int(cfg["proc_max_year"]),
@@ -618,6 +620,7 @@ class App(ctk.CTk):
                 db_path=str(cfg["db_path"]),
                 banks_config=DEFAULT_BANKS_CFG,
                 keywords_config=DEFAULT_KEYWORDS_CFG,
+                fintech_config=DEFAULT_FINTECH_CFG,
                 output_dir=str(cfg["output_dir"]),
                 min_year=int(cfg["proc_min_year"]),
                 max_year=int(cfg["proc_max_year"]),

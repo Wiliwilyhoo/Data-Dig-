@@ -437,7 +437,7 @@ def test_banks_yaml_registry_and_portal_subsidiary_exclusion() -> None:
     with open(BANKS_CFG, "r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     banks = cfg["banks"]
-    assert len(banks) == 18
+    assert len(banks) == 27, "registry should cover all 27 Vietnamese commercial banks"
     for b in banks:
         assert b.get("ubank_slug"), f"Missing ubank_slug on {b['id']}"
         for dom in b.get("career_domains", []):

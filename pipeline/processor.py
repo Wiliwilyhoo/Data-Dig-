@@ -72,7 +72,7 @@ def _build_fintech_report(df: pd.DataFrame) -> pd.DataFrame:
     rows: list[dict[str, object]] = []
     for _, r in df.iterrows():
         kws = str(r.get("fintech_keywords") or "").strip()
-        if not kws:
+        if not kws or kws.lower() == "nan":
             continue
         year = r.get("posted_year")
         for kw in dict.fromkeys(k for k in kws.split(";") if k):
@@ -81,14 +81,16 @@ def _build_fintech_report(df: pd.DataFrame) -> pd.DataFrame:
                     "keyword": kw,
                     "bank_id": r.get("bank_id"),
                     "posted_year": "unknown" if pd.isna(year) else year,
+                    "record_type": r.get("record_type") or "job_posting",
                 }
             )
+    out_cols = ["keyword", "bank_id", "posted_year", "record_type", "mentions"]
     if not rows:
-        return pd.DataFrame(columns=["keyword", "bank_id", "posted_year", "mentions"])
+        return pd.DataFrame(columns=out_cols)
 
     long_df = pd.DataFrame(rows)
     agg = (
-        long_df.groupby(["keyword", "bank_id", "posted_year"], dropna=False)
+        long_df.groupby(["keyword", "bank_id", "posted_year", "record_type"], dropna=False)
         .size()
         .reset_index(name="mentions")
     )
@@ -230,6 +232,16 @@ def run_processing_pipeline(
                     full_text=parsed.full_text,
                     bank_hint=parsed.bank_hint,
                 )
+                # A press record is reached through a per-bank query, so bank_hint is
+                # the collector's own attribution. RSS gives only a truncated title
+                # (and Google News hides the publisher URL behind a redirect), so
+                # requiring the bank name *inside* that snippet would discard most
+                # real articles. We therefore trust the hint but mark it low
+                # confidence, and the recruitment/fintech gate below still applies.
+                if not press_bank.bank_id and parsed.bank_hint:
+                    press_bank = normalizer.resolve_by_id(
+                        parsed.bank_hint, reason="press_query_hint"
+                    )
                 if not press_bank.bank_id:
                     stats["skipped_unmatched_bank"] += 1
                 elif parsed.posted_year is not None and not (
@@ -396,15 +408,6 @@ def run_processing_pipeline(
         "coverage_report": str(coverage_path),
     }
 
-    # ── Fintech keyword frequency, for vendor-concentration analysis ─────────
-    fintech_path = out_path / "fintech_keyword_report.csv"
-    fin_df = _build_fintech_report(df)
-    try:
-        fin_df.to_csv(fintech_path, index=False, encoding="utf-8-sig")
-        outputs["fintech_report"] = str(fintech_path)
-    except PermissionError:
-        pass
-
     # ── Press signals: separate files, separate unit of count ────────────────
     press_records = candidates_to_records(deduped_press)
     press_df = pd.DataFrame(press_records)
@@ -438,6 +441,20 @@ def run_processing_pipeline(
 
     if export_excel and _export_excel_workbook(df, cov_df, xlsx_path):
         outputs["excel"] = str(xlsx_path)
+
+    # ── Fintech keyword frequency, for vendor-concentration analysis ─────────
+    # Built from postings AND press signals: a fintech vendor named in a news
+    # article is just as much evidence of a partnership as one named in a job ad,
+    # and `record_type` keeps the two distinguishable downstream.
+    fintech_path = out_path / "fintech_keyword_report.csv"
+    combined = [d for d in (df, press_df) if not d.empty]
+    fin_source = pd.concat(combined, ignore_index=True) if combined else df
+    fin_df = _build_fintech_report(fin_source)
+    try:
+        fin_df.to_csv(fintech_path, index=False, encoding="utf-8-sig")
+        outputs["fintech_report"] = str(fintech_path)
+    except PermissionError:
+        pass
 
     summary = {
         "stats": stats,
